@@ -5,8 +5,6 @@ on:
 
 jobs:
   build-os:
-      permissions:
-      contents: write
     runs-on: ubuntu-latest
     steps:
     - name: Free Disk Space (Cleanup Server)
@@ -41,9 +39,10 @@ jobs:
         mkdir -p ~/blissos
         cd ~/blissos
         # Inisialisasi manifest Bliss OS 17 (Android 14)
-        repo init -u https://github.com -b bliss-v17.x --depth=1
+        repo init -u https://github.com/BlissOS/platform_manifest.git -b universe-x86 --git-lfs
         # Sinkronisasi kode sumber (hanya mengambil commit terakhir untuk menghemat ruang disk)
-        repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
+        repo sync -c --force-sync --no-tags --no-clone-bundle -j$(nproc --all) --optimized-fetch --prune
+        BLISS_BUILD_VARIANT - (gapps) - We currently use this to specify what type of extra apps and services to include in the build. 
 
     - name: Build Bliss OS 17
       run: |
