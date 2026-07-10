@@ -5,6 +5,8 @@ on:
 
 jobs:
   build-os:
+      permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
     - name: Free Disk Space (Cleanup Server)
